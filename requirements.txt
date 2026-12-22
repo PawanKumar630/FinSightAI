@@ -1,0 +1,18 @@
+chronos-forecasting==2.3.2
+fastapi==0.168.4
+httpx==0.29.0
+langchain==1.7.1
+langchain-google-genai==4.6.1
+numpy==2.4.6
+pandas==2.3.3
+pydantic==2.14.4
+pytest==9.2.0
+python-dotenv==1.2.4
+scikit-learn==1.9.1
+torch @ https://download.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp311-cp311-manylinux_2_28_x86_64.whl ; sys_platform == "linux" and platform_machine == "x86_64" and python_version == "3.11"
+torch==2.16.0 ; sys_platform != "linux" or platform_machine != "x86_64" or python_version != "3.11"
+streamlit==1.69.0
+plotly==6.9.0
+transformers==4.57.6
+uvicorn==0.58.0
+yfinance==1.9.0

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FinSight AI – AI-Powered Stock Market Forecasting and Analysis System</title>
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/script.js"></script>
+<script async src="https://cdn.plot.ly/plotly-3.1.0.min.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#61e6ba"/><path d="M12 34V11H32M12 21H23M22 33L33 22M26 22H33V29" fill="none" stroke="#08261f" stroke-width="3.5"/></svg>
+<div><strong>FinSight <span>AI</span></strong><small>AI-Powered Stock Market Forecasting and Analysis System</small></div>
+<b class="pill">NSE &nbsp; / &nbsp; INR</b></div></header>
+<main class="wrap">
+<p class="eyebrow">FINSIGHT AI / NSE RESEARCH</p>
+<h1>Stock market forecast</h1>
+<form>
+<label>Company or NSE ticker<input id="company" required maxlength="80" placeholder="Search by name or ticker" autocomplete="off"></label>
+<label>Forecast horizon<select id="horizon"><option value="7">7 trading sessions</option><option value="15">15 trading sessions</option><option value="30">30 trading sessions</option></select></label>
+<button id="submit">Analyze &nbsp; →</button>
+</form>
+<div class="examples">Quick picks <button>TCS</button><button>Reliance</button><button>Infosys</button><button>HDFC Bank</button><button>SBI</button></div>
+<div id="status" role="status"></div>
+<section id="empty">
+<svg width="68" height="68" viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="33" fill="#12352f"/><path stroke="#61e6ba" stroke-width="2" d="M22 29V50M34 16V41M46 22V45"/><path stroke="#61e6ba" stroke-width="6" d="M22 34V44M34 23V36M46 27V38"/></svg>
+<h2>Choose a stock to start</h2>
+<p>Explore adjusted prices, technical indicators and a Chronos-Bolt forecast with a historical performance check.</p>
+</section>
+<div id="results" hidden>
+<h2 id="identity"></h2><small id="date"></small>
+<div class="cards" id="summary"></div>
+<section><h2>Price &amp; forecast</h2><small id="interval"></small><div id="chart"></div></section>
+<section><h2>Technical indicators</h2><div class="cards" id="technical"></div></section>
+<section><h2>Model performance</h2><p id="comparison"></p><div id="scores"></div><div id="backtest"></div></section>
+<section><h2><span>✦</span> Gemini insights</h2><p id="insights"></p></section>
+<section><h2>Forecast by trading session</h2><small>Sessions are numbered from the last observation. Exchange dates are unverified.</small><div id="rows"></div></section>
+</div>
+<footer>FinSight AI is an educational forecasting application. Predictions are uncertain and do not constitute financial or investment advice.</footer>
+</main></body></html>
