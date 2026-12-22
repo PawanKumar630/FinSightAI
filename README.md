@@ -1,6 +1,6 @@
 # FinSight AI – AI-Powered Stock Market Forecasting and Analysis System
 
-Research NSE equities with up to five years of adjusted OHLCV history. Enter a company name or ticker such as TCS.NS, choose 7, 15 or 30 trading sessions and select **Analyze Stock**. Compare the forecast with recent historical errors before  interpreting the result.
+Research NSE equities with up to five years of adjusted OHLCV history. Enter a company name or ticker such as TCS.NS, choose 7, 15 or 30 trading sessions and select **Analyze Stock**. Compare the forecast with recent historical errors before interpreting the result.
 
 ## Screenshots
 
@@ -66,25 +66,23 @@ MODEL_DEVICE = "cpu"
 
 Use a free-tier project with billing disabled. Each submitted analysis can send a ticker, recent closing prices, indicators, forecast and evaluation summary to Google. All visitors share the configured quota. Restrict app access if necessary. Never upload .env, secrets.toml or model files. If a real key is ever published, revoke it in Google AI Studio, create a replacement and update private settings before restarting.
 
-## GitHub and Streamlit Community Cloud
+## Deploy to Streamlit Community Cloud
 
-Create an empty GitHub repository named FinSightAI. In the initialized local repository review the files, replace YOUR_ACCOUNT, then run
+1. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/) with access to [PawanKumar630/FinSightAI](https://github.com/PawanKumar630/FinSightAI). Choose **Create app** and select GitHub as the source.
+2. Choose **Paste GitHub URL** and enter `https://github.com/PawanKumar630/FinSightAI/blob/main/app.py`. Check the settings below.
+3. In **Advanced settings**, select Python **3.11** for the pinned Linux CPU build of PyTorch. For optional Gemini commentary, copy the [secrets template](.streamlit/secrets.toml.example) into **Secrets** and enter the key there. You can leave Secrets empty to run forecasts without Gemini.
+4. Select **Save**, then **Deploy**. Check the build logs if installation fails. The dashboard runs independently of FastAPI and downloads the model on the first forecast.
 
-```sh
-git status --short --untracked-files=all
-git add .gitignore .env.example .streamlit/config.toml .streamlit/secrets.toml.example README.md dashboard.png requirements.txt agent.py analysis.py app.py evaluation.py indicators.py main.py predictor.py stock_data.py frontend tests
-git diff --cached --name-only
-git commit -m "Add FinSight AI Streamlit dashboard and shared FastAPI analysis"
-git branch -M main
-git remote add origin https://github.com/YOUR_ACCOUNT/FinSightAI.git
-git push -u origin main
-```
+| Setting | Value |
+| --- | --- |
+| Repository | `PawanKumar630/FinSightAI` |
+| Branch | `main` |
+| Main file path | `app.py` |
+| Python version | `3.11` |
 
-1. Sign in at [Streamlit Community Cloud](https://share.streamlit.io/) and connect GitHub.
-2. Choose Create app and deploy from GitHub. Select the repository, branch main and entry point `app.py`.
-3. Open Advanced settings. Select Python **3.11** and paste the private TOML above into Secrets.
-4. Set the intended visibility, deploy and check build logs. No second server or model upload is needed.
-5. Submit TCS for seven sessions. Confirm three charts, Gemini text, both downloads and a working history range selector. Check resource usage during cold start.
+### Verify the deployment
+
+Enter **TCS**, choose **7 trading sessions** and select **Analyze Stock**. Check that the forecast table has seven rows. Change the history range and try both CSV downloads. If you configured Gemini, also check the commentary.
 
 See [deployment settings](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy) and [resource limits](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app).
 
@@ -97,3 +95,8 @@ The Windows Streamlit process peaked near 795 MiB working set in local TCS testi
 Yahoo Finance may delay or throttle data. The latest bar may still be forming. Confirm the resolved ticker. Analysis needs at least 50 observations plus three forecast windows. Future sessions are numbered because exchange dates are unverified. The Q10-Q90 interval is nominally 80% and has no guaranteed coverage. Three windows are a small sample. The naive baseline can outperform Chronos. Gemini commentary can contain errors.
 
 FinSight AI is an educational forecasting application. Predictions are uncertain and do not constitute financial or investment advice.
+
+## Contributors
+
+- [Pawan Kumar (@PawanKumar630)](https://github.com/PawanKumar630) updated the README and documented the Streamlit deployment settings, optional Gemini configuration and steps to verify a deployed forecast.
+- Satyam Gupta contributed the [initial implementation](https://github.com/PawanKumar630/FinSightAI/commit/b5b343736779f65fd62b9946926bba9da84e95e4), including the forecasting engine, Streamlit dashboard, FastAPI frontend and tests.
