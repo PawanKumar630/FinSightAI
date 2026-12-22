@@ -1,6 +1,6 @@
 # FinSight AI – AI-Powered Stock Market Forecasting and Analysis System
 
-Research NSE equities with up to five years of adjusted OHLCV history. Enter a company name or ticker such as TCS.NS, choose 7, 15 or 30 trading sessions and select **Analyze Stock**. Compare the forecast with recent historical errors before interpreting the result.
+Research NSE equities with up to five years of adjusted OHLCV history. Enter a company name or ticker such as TCS.NS, choose 7, 15 or 30 trading sessions and select **Analyze Stock**. Compare the forecast with recent historical errors before  interpreting the result.
 
 ## Screenshots
 
